@@ -1,0 +1,63 @@
+{
+  "seed": 42,
+  "dataset": {
+    "total": 8000,
+    "train": 4800,
+    "validation": 1600,
+    "test": 1600,
+    "test_fraud_count": 131,
+    "test_prevalence": 0.081875
+  },
+  "selected_model": "Logistic regression",
+  "selection": "Highest validation PR-AUC (average precision); F2 threshold chosen on validation only.",
+  "models": {
+    "Logistic regression": {
+      "validation_pr_auc": 0.2170876920714817,
+      "pr_auc": 0.25994893163851907,
+      "roc_auc": 0.7707013651079044,
+      "precision": 0.12554112554112554,
+      "recall": 0.8854961832061069,
+      "f1": 0.21990521327014217,
+      "brier": 0.0683102328289637,
+      "threshold": 0.06,
+      "confusion": {
+        "tn": 661,
+        "fp": 808,
+        "fn": 15,
+        "tp": 116
+      }
+    },
+    "Gradient boosting": {
+      "validation_pr_auc": 0.19412606786230627,
+      "pr_auc": 0.269624085625128,
+      "roc_auc": 0.7658738613274855,
+      "precision": 0.12322791712104689,
+      "recall": 0.8625954198473282,
+      "f1": 0.21564885496183206,
+      "brier": 0.0681116397065061,
+      "threshold": 0.05,
+      "confusion": {
+        "tn": 665,
+        "fp": 804,
+        "fn": 18,
+        "tp": 113
+      }
+    },
+    "Ablation: no behavioral signals": {
+      "validation_pr_auc": 0.1423978623565467,
+      "pr_auc": 0.16985731217521777,
+      "roc_auc": 0.6529315783183243,
+      "precision": 0.12079510703363915,
+      "recall": 0.6030534351145038,
+      "f1": 0.20127388535031848,
+      "brier": 0.07325663967464305,
+      "threshold": 0.08,
+      "confusion": {
+        "tn": 894,
+        "fp": 575,
+        "fn": 52,
+        "tp": 79
+      }
+    }
+  }
+}

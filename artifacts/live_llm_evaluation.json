@@ -1,0 +1,347 @@
+{
+  "model": "qwen2.5-1.5b-instruct-q4_k_m",
+  "cases": 4,
+  "case_selection": "Most recent held-out records (fixed order)",
+  "strict_advisory_success": 4,
+  "fallback_cases": 0,
+  "evidence_field_accuracy": 1.0,
+  "evidence_fields_correct": 12,
+  "evidence_fields_total": 12,
+  "fact_metric_note": "Exact match of three structured returned fields to observed tool data, missing/invalid fields counted incorrect; not general factuality or fraud classification accuracy.",
+  "p50_ms": 14397.765,
+  "p95_ms": 19961.124499999998,
+  "prompt_tokens": 4895,
+  "completion_tokens": 729,
+  "external_api_cost_usd": 0.0,
+  "cost_note": "Local inference: no paid API, excludes hardware/electricity.",
+  "rows": [
+    {
+      "tx_id": "TX-08000",
+      "valid_advisory": true,
+      "error": null,
+      "latency_ms": 20408.09,
+      "usage": {
+        "prompt_tokens": 1241,
+        "completion_tokens": 227
+      },
+      "expected_facts": {
+        "risk_score": 0.048646,
+        "review": false,
+        "shared_accounts": 0
+      },
+      "fact_checks": {
+        "risk_score": true,
+        "review": true,
+        "shared_accounts": true
+      },
+      "output": {
+        "summary": "The synthetic case is currently at a risk score of 0.048646, which is below the threshold of 0.06. The model used is Logistic regression, and there are no historical signals or shared accounts. The historical accounts include a customer (C-126), a device (D-126), and a merchant (M-57). The current transaction has 6 signals from the customer device and no signals from the customer merchant. The transaction history window is the first 4,800 synthetic transactions.",
+        "citations": [
+          "P08",
+          "P06",
+          "P07"
+        ],
+        "mode": "llm-advisory",
+        "calls": [
+          "risk_score",
+          "entity_graph",
+          "policy_search"
+        ],
+        "usage": {
+          "prompt_tokens": 1241,
+          "completion_tokens": 227
+        },
+        "facts": {
+          "risk_score": 0.048646,
+          "review": false,
+          "shared_accounts": 0
+        }
+      },
+      "responses": [
+        {
+          "status": 200,
+          "usage": {
+            "completion_tokens": 48,
+            "prompt_tokens": 381,
+            "total_tokens": 429,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_calls": [
+            "risk_score",
+            "entity_graph",
+            "policy_search"
+          ],
+          "content": "",
+          "finish_reason": "tool_calls"
+        },
+        {
+          "status": 200,
+          "usage": {
+            "completion_tokens": 179,
+            "prompt_tokens": 860,
+            "total_tokens": 1039,
+            "prompt_tokens_details": {
+              "cached_tokens": 375
+            }
+          },
+          "tool_calls": [],
+          "content": "{\n  \"summary\": \"The synthetic case is currently at a risk score of 0.048646, which is below the threshold of 0.06. The model used is Logistic regression, and there are no historical signals or shared accounts. The historical accounts include a customer (C-126), a device (D-126), and a merchant (M-57). The current transaction has 6 signals from the customer device and no signals from the customer merchant. The transaction history window is the first 4,800 synthetic transactions.\",\n  \"citations\": [\"P08\", \"P06\", \"P07\"],\n  \"facts\": {\n    \"risk_score\": 0.048646,\n    \"review\": false,\n    \"shared_accounts\": 0\n  }\n}",
+          "finish_reason": "stop"
+        }
+      ]
+    },
+    {
+      "tx_id": "TX-07999",
+      "valid_advisory": true,
+      "error": null,
+      "latency_ms": 17428.32,
+      "usage": {
+        "prompt_tokens": 1132,
+        "completion_tokens": 218
+      },
+      "expected_facts": {
+        "risk_score": 0.050197,
+        "review": false,
+        "shared_accounts": 0
+      },
+      "fact_checks": {
+        "risk_score": true,
+        "review": true,
+        "shared_accounts": true
+      },
+      "output": {
+        "summary": "The synthetic case is reviewed and found to be within acceptable risk parameters. The transaction model score is 0.050197, which is below the threshold of 0.06. The entity graph indicates no shared accounts and historical accounts are limited to 'C-092', 'D-092', and 'M-39'. The policy search reveals a policy titled 'Cross-border transactions' with a text that emphasizes the need for context beyond geography. The historical window is set to the first 4,800 synthetic transactions.",
+        "citations": [
+          "P04"
+        ],
+        "mode": "llm-advisory",
+        "calls": [
+          "risk_score",
+          "entity_graph",
+          "policy_search"
+        ],
+        "usage": {
+          "prompt_tokens": 1132,
+          "completion_tokens": 218
+        },
+        "facts": {
+          "risk_score": 0.050197,
+          "review": false,
+          "shared_accounts": 0
+        }
+      },
+      "responses": [
+        {
+          "status": 200,
+          "usage": {
+            "completion_tokens": 48,
+            "prompt_tokens": 381,
+            "total_tokens": 429,
+            "prompt_tokens_details": {
+              "cached_tokens": 375
+            }
+          },
+          "tool_calls": [
+            "risk_score",
+            "entity_graph",
+            "policy_search"
+          ],
+          "content": "",
+          "finish_reason": "tool_calls"
+        },
+        {
+          "status": 200,
+          "usage": {
+            "completion_tokens": 170,
+            "prompt_tokens": 751,
+            "total_tokens": 921,
+            "prompt_tokens_details": {
+              "cached_tokens": 375
+            }
+          },
+          "tool_calls": [],
+          "content": "{\n  \"summary\": \"The synthetic case is reviewed and found to be within acceptable risk parameters. The transaction model score is 0.050197, which is below the threshold of 0.06. The entity graph indicates no shared accounts and historical accounts are limited to 'C-092', 'D-092', and 'M-39'. The policy search reveals a policy titled 'Cross-border transactions' with a text that emphasizes the need for context beyond geography. The historical window is set to the first 4,800 synthetic transactions.\",\n  \"citations\": [\"P04\"],\n  \"facts\": {\n    \"risk_score\": 0.050197,\n    \"review\": false,\n    \"shared_accounts\": 0\n  }\n}",
+          "finish_reason": "stop"
+        }
+      ]
+    },
+    {
+      "tx_id": "TX-07998",
+      "valid_advisory": true,
+      "error": null,
+      "latency_ms": 10562.61,
+      "usage": {
+        "prompt_tokens": 1253,
+        "completion_tokens": 125
+      },
+      "expected_facts": {
+        "risk_score": 0.153357,
+        "review": true,
+        "shared_accounts": 0
+      },
+      "fact_checks": {
+        "risk_score": true,
+        "review": true,
+        "shared_accounts": true
+      },
+      "output": {
+        "summary": "The synthetic case is reviewed and deemed acceptable.",
+        "citations": [
+          "P02",
+          "P07",
+          "P03"
+        ],
+        "mode": "llm-advisory",
+        "calls": [
+          "risk_score",
+          "entity_graph",
+          "policy_search"
+        ],
+        "usage": {
+          "prompt_tokens": 1253,
+          "completion_tokens": 125
+        },
+        "facts": {
+          "risk_score": 0.153357,
+          "review": true,
+          "shared_accounts": 0
+        }
+      },
+      "responses": [
+        {
+          "status": 200,
+          "usage": {
+            "completion_tokens": 48,
+            "prompt_tokens": 381,
+            "total_tokens": 429,
+            "prompt_tokens_details": {
+              "cached_tokens": 375
+            }
+          },
+          "tool_calls": [
+            "risk_score",
+            "entity_graph",
+            "policy_search"
+          ],
+          "content": "",
+          "finish_reason": "tool_calls"
+        },
+        {
+          "status": 200,
+          "usage": {
+            "completion_tokens": 77,
+            "prompt_tokens": 872,
+            "total_tokens": 949,
+            "prompt_tokens_details": {
+              "cached_tokens": 375
+            }
+          },
+          "tool_calls": [],
+          "content": "{\n  \"summary\": \"The synthetic case is reviewed and deemed acceptable.\",\n  \"citations\": [\"P02\", \"P07\", \"P03\"],\n  \"facts\": {\n    \"risk_score\": 0.153357,\n    \"review\": true,\n    \"shared_accounts\": 0\n  }\n}",
+          "finish_reason": "stop"
+        }
+      ]
+    },
+    {
+      "tx_id": "TX-07997",
+      "valid_advisory": true,
+      "error": null,
+      "latency_ms": 11367.21,
+      "usage": {
+        "prompt_tokens": 1269,
+        "completion_tokens": 159
+      },
+      "expected_facts": {
+        "risk_score": 0.297295,
+        "review": true,
+        "shared_accounts": 0
+      },
+      "fact_checks": {
+        "risk_score": true,
+        "review": true,
+        "shared_accounts": true
+      },
+      "output": {
+        "summary": "The synthetic case involves repeated payment attempts within an hour and new device authentication. The account is young and unfamiliar with authentication behavior. Shared device links across multiple customer accounts suggest coordinated activity. Inspect connected accounts and shared device history for legitimacy.",
+        "citations": [
+          "P02",
+          "P07",
+          "P03"
+        ],
+        "mode": "llm-advisory",
+        "calls": [
+          "risk_score",
+          "entity_graph",
+          "policy_search"
+        ],
+        "usage": {
+          "prompt_tokens": 1269,
+          "completion_tokens": 159
+        },
+        "facts": {
+          "risk_score": 0.297295,
+          "review": true,
+          "shared_accounts": 0
+        }
+      },
+      "responses": [
+        {
+          "status": 200,
+          "usage": {
+            "completion_tokens": 48,
+            "prompt_tokens": 381,
+            "total_tokens": 429,
+            "prompt_tokens_details": {
+              "cached_tokens": 375
+            }
+          },
+          "tool_calls": [
+            "risk_score",
+            "entity_graph",
+            "policy_search"
+          ],
+          "content": "",
+          "finish_reason": "tool_calls"
+        },
+        {
+          "status": 200,
+          "usage": {
+            "completion_tokens": 111,
+            "prompt_tokens": 888,
+            "total_tokens": 999,
+            "prompt_tokens_details": {
+              "cached_tokens": 375
+            }
+          },
+          "tool_calls": [],
+          "content": "{\n  \"summary\": \"The synthetic case involves repeated payment attempts within an hour and new device authentication. The account is young and unfamiliar with authentication behavior. Shared device links across multiple customer accounts suggest coordinated activity. Inspect connected accounts and shared device history for legitimacy.\",\n  \"citations\": [\"P02\", \"P07\", \"P03\"],\n  \"facts\": {\n    \"risk_score\": 0.297295,\n    \"review\": true,\n    \"shared_accounts\": 0\n  }\n}",
+          "finish_reason": "stop"
+        }
+      ]
+    }
+  ],
+  "manual_prose_review": {
+    "method": "One reviewer inspected four generated summaries against structured evidence; qualitative observations, not blinded accuracy grading.",
+    "observations": [
+      {
+        "tx_id": "TX-08000",
+        "issue": "Invented six device signals."
+      },
+      {
+        "tx_id": "TX-07999",
+        "issue": "Described the case as acceptable risk; a below-threshold score is not an approval."
+      },
+      {
+        "tx_id": "TX-07998",
+        "issue": "Deemed the case acceptable despite review flag being true."
+      },
+      {
+        "tx_id": "TX-07997",
+        "issue": "Suggested shared-device coordination despite zero shared accounts."
+      }
+    ],
+    "mitigation": "The application discards unverified model prose; it displays deterministic evidence summary, validated structured fields and citations only."
+  }
+}

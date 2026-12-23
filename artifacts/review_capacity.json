@@ -1,0 +1,25 @@
+{
+  "model": "Logistic regression",
+  "test_size": 1600,
+  "fraud_count": 131,
+  "fraud_prevalence": 0.081875,
+  "selection": "Test top 5% ranked by predicted risk, no label-based tuning; a batch review budget, not a deployment threshold.",
+  "validation_f2": {
+    "alerts": 924,
+    "alert_rate": 0.5775,
+    "tp": 116,
+    "fp": 808,
+    "fn": 15,
+    "precision": 0.12554112554112554,
+    "recall": 0.8854961832061069
+  },
+  "top_5_percent": {
+    "alerts": 80,
+    "alert_rate": 0.05,
+    "tp": 27,
+    "fp": 53,
+    "fn": 104,
+    "precision": 0.3375,
+    "recall": 0.20610687022900764
+  }
+}

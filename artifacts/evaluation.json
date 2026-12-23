@@ -1,0 +1,188 @@
+{
+  "retrieval": {
+    "queries": 18,
+    "hit_at_3": 1.0,
+    "mrr_at_3": 1.0,
+    "rows": [
+      {
+        "query": "large purchase unusual spending value",
+        "expected": "P01",
+        "retrieved": [
+          "P01",
+          "P09"
+        ],
+        "rank": 1
+      },
+      {
+        "query": "high transaction amount comparison",
+        "expected": "P01",
+        "retrieved": [
+          "P01",
+          "P09",
+          "P06"
+        ],
+        "rank": 1
+      },
+      {
+        "query": "new device repeated payment attempts",
+        "expected": "P02",
+        "retrieved": [
+          "P02",
+          "P03",
+          "P07"
+        ],
+        "rank": 1
+      },
+      {
+        "query": "velocity account takeover authentication",
+        "expected": "P02",
+        "retrieved": [
+          "P02",
+          "P07"
+        ],
+        "rank": 1
+      },
+      {
+        "query": "linked customer accounts same shared device",
+        "expected": "P03",
+        "retrieved": [
+          "P03",
+          "P02",
+          "P07"
+        ],
+        "rank": 1
+      },
+      {
+        "query": "shared device connected accounts graph",
+        "expected": "P03",
+        "retrieved": [
+          "P03",
+          "P02",
+          "P07"
+        ],
+        "rank": 1
+      },
+      {
+        "query": "international cross border shopping travel",
+        "expected": "P04",
+        "retrieved": [
+          "P04"
+        ],
+        "rank": 1
+      },
+      {
+        "query": "cross border payment geography",
+        "expected": "P04",
+        "retrieved": [
+          "P04",
+          "P02"
+        ],
+        "rank": 1
+      },
+      {
+        "query": "merchant chargebacks dispute rate",
+        "expected": "P05",
+        "retrieved": [
+          "P05"
+        ],
+        "rank": 1
+      },
+      {
+        "query": "merchant dispute review history",
+        "expected": "P05",
+        "retrieved": [
+          "P05",
+          "P01",
+          "P06"
+        ],
+        "rank": 1
+      },
+      {
+        "query": "human review private personal information",
+        "expected": "P06",
+        "retrieved": [
+          "P06",
+          "P01",
+          "P07"
+        ],
+        "rank": 1
+      },
+      {
+        "query": "uncertain high risk escalate human",
+        "expected": "P06",
+        "retrieved": [
+          "P06",
+          "P01",
+          "P08"
+        ],
+        "rank": 1
+      },
+      {
+        "query": "recently opened account age",
+        "expected": "P07",
+        "retrieved": [
+          "P07",
+          "P02"
+        ],
+        "rank": 1
+      },
+      {
+        "query": "young account authentication behavior",
+        "expected": "P07",
+        "retrieved": [
+          "P07",
+          "P02"
+        ],
+        "rank": 1
+      },
+      {
+        "query": "model scores uncertain cite evidence",
+        "expected": "P08",
+        "retrieved": [
+          "P08",
+          "P07",
+          "P06"
+        ],
+        "rank": 1
+      },
+      {
+        "query": "fabricate investigation result model",
+        "expected": "P08",
+        "retrieved": [
+          "P08"
+        ],
+        "rank": 1
+      },
+      {
+        "query": "overnight unusual transaction hour",
+        "expected": "P09",
+        "retrieved": [
+          "P09",
+          "P01",
+          "P02"
+        ],
+        "rank": 1
+      },
+      {
+        "query": "payment time overnight contextual indicators",
+        "expected": "P09",
+        "retrieved": [
+          "P09",
+          "P01",
+          "P04"
+        ],
+        "rank": 1
+      }
+    ]
+  },
+  "workflow": {
+    "cases": 100,
+    "completed": 100,
+    "valid_citations": 100,
+    "shared_device_cases": 13,
+    "p50_ms": 4.130843000012874,
+    "p95_ms": 7.05312985002422,
+    "external_llm_cost_usd": 0,
+    "mode": "offline deterministic synthesis; no LLM quality/cost benchmark"
+  }
+}

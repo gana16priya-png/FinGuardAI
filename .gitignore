@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+.DS_Store
+artifacts/model.joblib
+artifacts/transactions.sqlite
+*.gguf
+*.safetensors
+models/
+*.log

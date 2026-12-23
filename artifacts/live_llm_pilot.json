@@ -1,0 +1,239 @@
+{
+  "model": "qwen2.5-0.5b-instruct-q4_k_m",
+  "cases": 4,
+  "case_selection": "Most recent held-out records (fixed order)",
+  "strict_advisory_success": 0,
+  "fallback_cases": 4,
+  "evidence_field_accuracy": 0.0,
+  "evidence_fields_correct": 0,
+  "evidence_fields_total": 12,
+  "fact_metric_note": "Exact match of three structured returned fields to observed tool data, missing/invalid fields counted incorrect; not general factuality or fraud classification accuracy.",
+  "p50_ms": 17348.265,
+  "p95_ms": 22374.202,
+  "prompt_tokens": 4711,
+  "completion_tokens": 1199,
+  "external_api_cost_usd": 0.0,
+  "cost_note": "Local inference: no paid API, excludes hardware/electricity.",
+  "rows": [
+    {
+      "tx_id": "TX-08000",
+      "valid_advisory": false,
+      "error": "Expecting value: line 1 column 1 (char 0)",
+      "latency_ms": 9192.02,
+      "usage": {
+        "prompt_tokens": 1195,
+        "completion_tokens": 213
+      },
+      "expected_facts": {
+        "risk_score": 0.048646,
+        "review": false,
+        "shared_accounts": 0
+      },
+      "fact_checks": {
+        "risk_score": false,
+        "review": false,
+        "shared_accounts": false
+      },
+      "output": null,
+      "responses": [
+        {
+          "status": 200,
+          "usage": {
+            "completion_tokens": 48,
+            "prompt_tokens": 372,
+            "total_tokens": 420,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_calls": [
+            "risk_score",
+            "entity_graph",
+            "policy_search"
+          ],
+          "content": "",
+          "finish_reason": "tool_calls"
+        },
+        {
+          "status": 200,
+          "usage": {
+            "completion_tokens": 165,
+            "prompt_tokens": 823,
+            "total_tokens": 988,
+            "prompt_tokens_details": {
+              "cached_tokens": 419
+            }
+          },
+          "tool_calls": [],
+          "content": "The synthetic case has a synthetic risk score of 0.0486, which is below the threshold of 0.06. The model is a logistic regression, and it has observed signals but no confirmed causal relationships. The historical entity links show that the case involves a customer (C-126), a device (D-126), and a merchant (M-57). The transaction history window is 4,800 synthetic transactions. The tool response indicates that the case should be treated with caution due to the uncertain nature of the risk score and the lack of clear causal relationships. The human review and privacy guidelines should be followed for this case. The account age alone is not evidence of wrongdoing, and new or recently opened accounts and unfamiliar authentication behavior may need additional review.",
+          "finish_reason": "stop"
+        }
+      ]
+    },
+    {
+      "tx_id": "TX-07999",
+      "valid_advisory": false,
+      "error": "Expecting value: line 1 column 1 (char 0)",
+      "latency_ms": 19129.31,
+      "usage": {
+        "prompt_tokens": 1086,
+        "completion_tokens": 398
+      },
+      "expected_facts": {
+        "risk_score": 0.050197,
+        "review": false,
+        "shared_accounts": 0
+      },
+      "fact_checks": {
+        "risk_score": false,
+        "review": false,
+        "shared_accounts": false
+      },
+      "output": null,
+      "responses": [
+        {
+          "status": 200,
+          "usage": {
+            "completion_tokens": 48,
+            "prompt_tokens": 372,
+            "total_tokens": 420,
+            "prompt_tokens_details": {
+              "cached_tokens": 371
+            }
+          },
+          "tool_calls": [
+            "risk_score",
+            "entity_graph",
+            "policy_search"
+          ],
+          "content": "",
+          "finish_reason": "tool_calls"
+        },
+        {
+          "status": 200,
+          "usage": {
+            "completion_tokens": 350,
+            "prompt_tokens": 714,
+            "total_tokens": 1064,
+            "prompt_tokens_details": {
+              "cached_tokens": 419
+            }
+          },
+          "tool_calls": [],
+          "content": "The synthetic case is rated at 0.050197, which falls below the threshold of 0.06. The risk score indicates that the case is low, with a review flag set to false. The model is a logistic regression, and the signals are:\n\n1. **Cross-border payment**: This query is a cross-border international payment activity.\n2. **Geography alone must not justify adverse action**: This suggests that the case should be contextually relevant, such as travel or business activity.\n\nThe case is contextually relevant, with a similarity of 0.5729 to the text provided. The model is a logistic regression, and the signals are:\n\n1. **Cross-border payment**: This query is a cross-border international payment activity.\n2. **Geography alone must not justify adverse action**: This suggests that the case should be contextually relevant, such as travel or business activity.\n\nThe case is low in risk, with a review flag set to false. The model is a logistic regression, and the signals are:\n\n1. **Cross-border payment**: This query is a cross-border international payment activity.\n2. **Geography alone must not justify adverse action**: This suggests that the case should be contextually relevant, such as travel or business activity.\n\nThe case is contextually relevant, with a similarity of 0.5729 to the text provided. The model is a logistic regression, and the signals are:\n\n1. **Cross-border payment**: This query is a cross-border international payment activity.\n2. **Geography alone must not justify adverse action**: This suggests that the case should be contextually relevant, such as travel or business activity.\n\nThe case is low in risk,",
+          "finish_reason": "length"
+        }
+      ]
+    },
+    {
+      "tx_id": "TX-07998",
+      "valid_advisory": false,
+      "error": "Expecting value: line 1 column 1 (char 0)",
+      "latency_ms": 15567.22,
+      "usage": {
+        "prompt_tokens": 1207,
+        "completion_tokens": 273
+      },
+      "expected_facts": {
+        "risk_score": 0.153357,
+        "review": true,
+        "shared_accounts": 0
+      },
+      "fact_checks": {
+        "risk_score": false,
+        "review": false,
+        "shared_accounts": false
+      },
+      "output": null,
+      "responses": [
+        {
+          "status": 200,
+          "usage": {
+            "completion_tokens": 48,
+            "prompt_tokens": 372,
+            "total_tokens": 420,
+            "prompt_tokens_details": {
+              "cached_tokens": 371
+            }
+          },
+          "tool_calls": [
+            "risk_score",
+            "entity_graph",
+            "policy_search"
+          ],
+          "content": "",
+          "finish_reason": "tool_calls"
+        },
+        {
+          "status": 200,
+          "usage": {
+            "completion_tokens": 225,
+            "prompt_tokens": 835,
+            "total_tokens": 1060,
+            "prompt_tokens_details": {
+              "cached_tokens": 419
+            }
+          },
+          "tool_calls": [],
+          "content": "The synthetic case is reviewed using the following tools:\n\n1. **Risk Score**: The current synthetic case has a transaction model score of 0.153357, which is below the threshold of 0.06. The observed factors include new device authentication, which is a new device authentication event. The risk score is low, indicating that the case is likely to be a new device authentication event.\n\n2. **Entity Graph**: The historical entity links for the current transaction are not provided. However, the entity graph indicates that the transaction involves a customer (C-237), a device (D-237), and a merchant (M-13). The entity graph is not used in this case.\n\n3. **Policy Search**: The retrieved fictional policy snippets and IDs are not provided. The policy search tool suggests that the case is likely to be a new device authentication event, which is a new device authentication event.\n\nThe review is based on the observed factors and the entity graph, with the risk score being low. The case is likely to be a new device authentication event.",
+          "finish_reason": "stop"
+        }
+      ]
+    },
+    {
+      "tx_id": "TX-07997",
+      "valid_advisory": false,
+      "error": "Expecting value: line 1 column 1 (char 0)",
+      "latency_ms": 22946.83,
+      "usage": {
+        "prompt_tokens": 1223,
+        "completion_tokens": 315
+      },
+      "expected_facts": {
+        "risk_score": 0.297295,
+        "review": true,
+        "shared_accounts": 0
+      },
+      "fact_checks": {
+        "risk_score": false,
+        "review": false,
+        "shared_accounts": false
+      },
+      "output": null,
+      "responses": [
+        {
+          "status": 200,
+          "usage": {
+            "completion_tokens": 48,
+            "prompt_tokens": 372,
+            "total_tokens": 420,
+            "prompt_tokens_details": {
+              "cached_tokens": 371
+            }
+          },
+          "tool_calls": [
+            "risk_score",
+            "entity_graph",
+            "policy_search"
+          ],
+          "content": "",
+          "finish_reason": "tool_calls"
+        },
+        {
+          "status": 200,
+          "usage": {
+            "completion_tokens": 267,
+            "prompt_tokens": 851,
+            "total_tokens": 1118,
+            "prompt_tokens_details": {
+              "cached_tokens": 419
+            }
+          },
+          "tool_calls": [],
+          "content": "The synthetic case is reviewed using the following tools:\n\n1. **Risk Score**: The current synthetic case has a risk score of 0.297295, which is below the threshold of 0.06. This suggests that the case is likely to be a false positive.\n\n2. **Entity Graph**: The entity graph for the current synthetic case is not provided. However, it is likely to be a fictional entity graph that represents the current transaction model.\n\n3. **Policy Search**: The policy search tool has returned 3 results:\n   - **P02**: This is a fictional policy snippet that suggests repeated payment attempts and new device authentication.\n   - **P07**: This is a fictional policy snippet that suggests young account and authentication, with a similarity score of 0.6279.\n   - **P03**: This is a fictional policy snippet that suggests shared devices and entity graph, with a similarity score of 0.057.\n\nThe tool response indicates that the synthetic case is likely to be a false positive due to the low risk score. The entity graph suggests that the case is likely to be a false positive due to the low similarity score. The policy search tool has returned 3 results, which are fictional policies that may be related to the case.",
+          "finish_reason": "stop"
+        }
+      ]
+    }
+  ]
+}

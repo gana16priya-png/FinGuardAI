@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FinGuard AI | Risk Workbench</title><link rel="stylesheet" href="/style.css"></head>
+<body><aside class="sidebar"><div class="brand"><div class="mark">FG</div><div><strong>FinGuard</strong><small>AI Risk Workbench</small></div></div>
+<div class="nav-label">WORKSPACE</div><button class="nav active" data-view="investigate"><span>▦</span> Investigation</button><button class="nav" data-view="evaluate"><span>▥</span> Evaluation lab</button>
+<div class="nav-label">RESOURCES</div><a class="nav" href="/docs" target="_blank" rel="noopener"><span>↗</span> API documentation</a>
+<div class="sidebar-bottom"><div class="online"><i></i> Local research demo</div><small>Synthetic data only<br>Human review required</small></div></aside>
+<main><header><div class="breadcrumb">Workspace <b>/</b> <span id="breadcrumb">Investigation</span></div><div class="status"><i></i> System operational</div></header>
+<div class="page" id="investigate">
+<section class="intro"><div><div class="eyebrow">FINANCIAL RISK INTELLIGENCE</div><h1>Transaction investigation</h1><p>Inspect model risk, connected entities and policy evidence in one workflow.</p></div><span class="pill">SIMULATION</span></section>
+<section class="stats" id="stats"><div><small>Synthetic dataset</small><strong id="datasetSize">—</strong><span>Across training, validation and test</span></div><div><small>Test PR-AUC</small><strong id="prAuc">—</strong><span>Held-out average precision</span></div><div><small>Workflow p95</small><strong id="p95">—</strong><span>Offline measured latency</span></div></section>
+<section class="workspace">
+<div class="panel case"><div class="panel-heading"><div><h2>Case inputs</h2><p>Select a test case or simulate your own transaction.</p></div></div>
+<div class="field"><label for="caseSelect">Case / scenario</label><select id="caseSelect"></select></div>
+<form id="caseForm"><div id="fields" class="form-grid"></div><button type="submit" class="primary" id="analyze">Run investigation <span>→</span></button><p class="fine" id="formError" role="alert"></p></form>
+</div>
+<div class="panel overview"><div class="panel-heading"><div><h2>Risk assessment</h2><p id="caseId">Select a case to begin.</p></div><span class="pill" id="mode">—</span></div>
+<div id="assessment" class="empty">Run an investigation to see model output.</div>
+<div id="signals"></div><div id="advice"></div></div>
+</section>
+<section class="workspace secondary"><div class="panel"><div class="panel-heading"><div><h2>Entity connections</h2><p>Observed relationships in the training window.</p></div></div><canvas id="graph" aria-label="Customer, merchant and device relationship diagram"></canvas><div class="legend"><span><i class="customer"></i> Customer</span><span><i class="device"></i> Device</span><span><i class="merchant"></i> Merchant</span><span>Dashed = current only</span></div><p class="fine" id="graphNote"></p><details><summary>Accessible edge list</summary><div id="edgeList"></div></details></div>
+<div class="panel"><div class="panel-heading"><div><h2>Retrieved evidence</h2><p>Fictional policy snippets, ranked by FAISS similarity.</p></div></div><div id="policies"><p class="empty">No evidence retrieved yet.</p></div></div></section>
+<section class="panel trace"><div class="panel-heading"><div><h2>Execution trace</h2><p>LangGraph specialist stages and measured execution time.</p></div><strong id="totalTime">—</strong></div><div id="trace" class="trace-grid"></div></section>
+</div>
+<div class="page hidden" id="evaluate"><section class="intro"><div><div class="eyebrow">REPRODUCIBLE EXPERIMENTS</div><h1>Evaluation lab</h1><p>Chronological split, validation-selected thresholds, held-out model metrics and offline workflow tests.</p></div><span class="pill">SEED 42</span></section><div id="evalContent"></div></div>
+<footer>FinGuard AI · Independent portfolio research prototype · Not affiliated with PayPal. No real payment decisions.</footer>
+</main><script src="/app.js"></script></body></html>

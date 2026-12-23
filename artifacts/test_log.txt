@@ -1,0 +1,17 @@
+test_reject_direct_action (tests.test_finguard.LLMContractTests.test_reject_direct_action) ... ok
+test_reject_fabricated_facts (tests.test_finguard.LLMContractTests.test_reject_fabricated_facts) ... ok
+test_reject_hallucinated_citation (tests.test_finguard.LLMContractTests.test_reject_hallucinated_citation) ... ok
+test_reject_unknown_tool (tests.test_finguard.LLMContractTests.test_reject_unknown_tool) ... ok
+test_valid_tool_roundtrip (tests.test_finguard.LLMContractTests.test_valid_tool_roundtrip) ... ok
+test_api_invalid_input_and_injection (tests.test_finguard.WorkflowTests.test_api_invalid_input_and_injection) ... ok
+test_dataset_reproducibility (tests.test_finguard.WorkflowTests.test_dataset_reproducibility) ... ok
+test_graph_history_no_test_edges (tests.test_finguard.WorkflowTests.test_graph_history_no_test_edges) ... ok
+test_model_failure_fallback (tests.test_finguard.WorkflowTests.test_model_failure_fallback) ... ok
+test_retrieval (tests.test_finguard.WorkflowTests.test_retrieval) ... ok
+test_verified_facts_do_not_expose_generated_prose (tests.test_finguard.WorkflowTests.test_verified_facts_do_not_expose_generated_prose) ... ok
+test_workflow (tests.test_finguard.WorkflowTests.test_workflow) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.363s
+
+OK
