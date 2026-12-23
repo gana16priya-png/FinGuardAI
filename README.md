@@ -1,57 +1,20 @@
 # FinGuard AI
 **A transparent, synthetic financial-risk investigation workbench** — independent AI-assisted portfolio research prototype, not a PayPal product.
 
-FinGuard brings together a transaction-risk classifier, historical entity graph, vector retrieval of fictional policies, a bounded LangGraph workflow, and an optional LLM tool-calling adapter. The dashboard lets a human inspect the evidence without automatically blocking or approving payments.
-
-## Run locally (Windows, Python 3.12 recommended)
-
-1. Extract this repository into a folder and open PowerShell **in that folder**.
-2. Run:
-
-```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install --upgrade pip
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m finguard.model
-.\.venv\Scripts\python.exe -m finguard.evaluate
-.\.venv\Scripts\python.exe -m unittest discover -v
-.\.venv\Scripts\python.exe -m uvicorn finguard.api:app --host 127.0.0.1 --port 8000
-```
-
-Open **http://127.0.0.1:8000** in your browser. API documentation: **http://127.0.0.1:8000/docs**. Do not expose this unauthenticated demo publicly. Press Ctrl+C to stop. Linux/macOS: use `python3.12 -m venv .venv`, then replace each `.\.venv\Scripts\python.exe` with `./.venv/bin/python`. The supplied requirements pin the tested package versions. Wheel availability can vary by platform.
-
-### Demo walkthrough
-
-1. Open Investigation. The default example is a constructed shared-device transaction; it is not a held-out dataset example.
-2. Select a held-out case, or edit the input values, then run the investigation.
-3. Review the model score and threshold, observed signals, historical entity connections, retrieved policy documents and stage timings.
-4. Open Evaluation lab to compare holdout metrics and the confusion matrix. The displayed precision is low; this is important for financial-risk applications.
-5. Open the API documentation to test validated JSON requests.
-
-### Optional live LLM integration
-
-Offline mode works without keys and does **not** run an LLM. For a trusted OpenAI-compatible chat-completions endpoint whose model supports function calling and JSON schema structured outputs, set the following environment variables in PowerShell, then restart Uvicorn:
-
-```powershell
-$env:FINGUARD_LLM_URL="http://localhost:11434/v1"
-$env:FINGUARD_LLM_MODEL="YOUR_TOOL_CALLING_MODEL"
-$env:FINGUARD_LLM_KEY="local"
-```
-
-The URL above is an example for a separately running local compatible service, not a bundled model. Select a supported model you have installed; for a remote provider use its own base URL and securely set the key as an environment variable. Never commit secrets. Only synthetic data is intended for this demo; the optional mode sends risk, graph and policy evidence to the configured endpoint. The real local-model pilot is documented below. The mocked HTTP contract tests verify tool call handling, invalid tool rejection, citation validation, structured evidence facts and action-language rejection. No commercial endpoint is required for the local pilot. The runtime falls back to offline evidence if the endpoint fails, returns invalid output or exceeds the tool loop budget. The dashboard always displays a deterministic review note, not unverified LLM prose. After the three evidence tools run, the final turn requests JSON-schema output and checks exact risk score, review flag, shared-account count and citation membership. The simple output guard is not a comprehensive safety or factuality detector.
-
-To return to offline mode:
-```powershell
-Remove-Item Env:FINGUARD_LLM_URL -ErrorAction SilentlyContinue
-Remove-Item Env:FINGUARD_LLM_MODEL -ErrorAction SilentlyContinue
-Remove-Item Env:FINGUARD_LLM_KEY -ErrorAction SilentlyContinue
-```
+FinGuard brings together a transaction-risk classifier, historical entity graph, vector retrieval of fictional policies, a bounded LangGraph workflow, and an optional LLM tool-calling adapter. The analyst workspace lets a human search cases, inspect evidence and explore model performance without automatically blocking or approving payments.
 
 ## Dashboard preview
 
 ![Investigation dashboard](docs/investigation.png)
 
 ![Evaluation dashboard](docs/evaluation.png)
+
+### Interactive workspace
+
+- Search and filter sampled transactions by identifier, cross-border status or high value; edit a case to simulate new inputs.
+- Inspect the validation-selected risk threshold, contextual signals and bounded deterministic review note.
+- Explore the historical entity graph by selecting customer, merchant or device nodes; expand ranked policy evidence and export the investigation as JSON.
+- Compare held-out model metrics and confusion matrices, and switch between the F2 threshold and a fixed top-5% review budget.
 
 ## Architecture
 
@@ -112,6 +75,50 @@ The F2 threshold was tuned using validation labels only; the top-5% batch is ran
 Four fixed held-out cases were evaluated twice with actual local llama.cpp inference. Qwen2.5-0.5B called all three tools but failed the JSON output contract in all four cases. With Qwen2.5-1.5B and JSON-schema constrained output, all four passed the strict structured contract; 12/12 exact facts matched the evidence. p50 was 14.40 s, p95 19.96 s, with 4,895 input tokens and 729 output tokens and zero external API fees (local compute excluded). The configurations differed in both model and schema constraint, so this is not an isolated ablation.
 
 Manual review identified inaccurate generated narratives despite correct structured fields. We therefore discard model-generated prose in the dashboard and present bounded, deterministic evidence synthesis with validated fact and citation fields. This finding matters more than claiming a perfect score on four cases. See [full pilot report](docs/LIVE_LLM_REPORT.md) and the raw JSON logs for reproducibility.
+
+## Run locally (Windows, Python 3.12 recommended)
+
+1. Extract this repository into a folder and open PowerShell **in that folder**.
+2. Run:
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m finguard.model
+.\.venv\Scripts\python.exe -m finguard.evaluate
+.\.venv\Scripts\python.exe -m unittest discover -v
+.\.venv\Scripts\python.exe -m uvicorn finguard.api:app --host 127.0.0.1 --port 8000
+```
+
+Open **http://127.0.0.1:8000** in your browser. API documentation: **http://127.0.0.1:8000/docs**. Do not expose this unauthenticated demo publicly. Press Ctrl+C to stop. Linux/macOS: use `python3.12 -m venv .venv`, then replace each `.\.venv\Scripts\python.exe` with `./.venv/bin/python`. The supplied requirements pin the tested package versions. Wheel availability can vary by platform.
+
+### Demo walkthrough
+
+1. Open Investigations. The default example is a constructed shared-device transaction; it is not a held-out dataset example.
+2. Search or filter the case explorer and select a held-out case to run it. Expand **Edit or simulate transaction** to change the fields and run a custom case.
+3. Review the model score, threshold and observed signals. Select a graph node, expand policy evidence, inspect stage timings or export a JSON investigation.
+4. Open Model performance to compare holdout metrics and the confusion matrix by model, and toggle the review capacity experiment. The displayed precision is low; this is important for financial-risk applications.
+5. Open the API documentation to test validated JSON requests.
+
+### Optional live LLM integration
+
+Offline mode works without keys and does **not** run an LLM. For a trusted OpenAI-compatible chat-completions endpoint whose model supports function calling and JSON schema structured outputs, set the following environment variables in PowerShell, then restart Uvicorn:
+
+```powershell
+$env:FINGUARD_LLM_URL="http://localhost:11434/v1"
+$env:FINGUARD_LLM_MODEL="YOUR_TOOL_CALLING_MODEL"
+$env:FINGUARD_LLM_KEY="local"
+```
+
+The URL above is an example for a separately running local compatible service, not a bundled model. Select a supported model you have installed; for a remote provider use its own base URL and securely set the key as an environment variable. Never commit secrets. Only synthetic data is intended for this demo; the optional mode sends risk, graph and policy evidence to the configured endpoint. The real local-model pilot is documented below. The mocked HTTP contract tests verify tool call handling, invalid tool rejection, citation validation, structured evidence facts and action-language rejection. No commercial endpoint is required for the local pilot. The runtime falls back to offline evidence if the endpoint fails, returns invalid output or exceeds the tool loop budget. The dashboard always displays a deterministic review note, not unverified LLM prose. After the three evidence tools run, the final turn requests JSON-schema output and checks exact risk score, review flag, shared-account count and citation membership. The simple output guard is not a comprehensive safety or factuality detector.
+
+To return to offline mode:
+```powershell
+Remove-Item Env:FINGUARD_LLM_URL -ErrorAction SilentlyContinue
+Remove-Item Env:FINGUARD_LLM_MODEL -ErrorAction SilentlyContinue
+Remove-Item Env:FINGUARD_LLM_KEY -ErrorAction SilentlyContinue
+```
 
 ## Reproduce and inspect
 

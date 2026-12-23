@@ -1,27 +1,244 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FinGuard AI | Risk Workbench</title><link rel="stylesheet" href="/style.css"></head>
-<body><aside class="sidebar"><div class="brand"><div class="mark">FG</div><div><strong>FinGuard</strong><small>AI Risk Workbench</small></div></div>
-<div class="nav-label">WORKSPACE</div><button class="nav active" data-view="investigate"><span>▦</span> Investigation</button><button class="nav" data-view="evaluate"><span>▥</span> Evaluation lab</button>
-<div class="nav-label">RESOURCES</div><a class="nav" href="/docs" target="_blank" rel="noopener"><span>↗</span> API documentation</a>
-<div class="sidebar-bottom"><div class="online"><i></i> Local research demo</div><small>Synthetic data only<br>Human review required</small></div></aside>
-<main><header><div class="breadcrumb">Workspace <b>/</b> <span id="breadcrumb">Investigation</span></div><div class="status"><i></i> System operational</div></header>
-<div class="page" id="investigate">
-<section class="intro"><div><div class="eyebrow">FINANCIAL RISK INTELLIGENCE</div><h1>Transaction investigation</h1><p>Inspect model risk, connected entities and policy evidence in one workflow.</p></div><span class="pill">SIMULATION</span></section>
-<section class="stats" id="stats"><div><small>Synthetic dataset</small><strong id="datasetSize">—</strong><span>Across training, validation and test</span></div><div><small>Test PR-AUC</small><strong id="prAuc">—</strong><span>Held-out average precision</span></div><div><small>Workflow p95</small><strong id="p95">—</strong><span>Offline measured latency</span></div></section>
-<section class="workspace">
-<div class="panel case"><div class="panel-heading"><div><h2>Case inputs</h2><p>Select a test case or simulate your own transaction.</p></div></div>
-<div class="field"><label for="caseSelect">Case / scenario</label><select id="caseSelect"></select></div>
-<form id="caseForm"><div id="fields" class="form-grid"></div><button type="submit" class="primary" id="analyze">Run investigation <span>→</span></button><p class="fine" id="formError" role="alert"></p></form>
-</div>
-<div class="panel overview"><div class="panel-heading"><div><h2>Risk assessment</h2><p id="caseId">Select a case to begin.</p></div><span class="pill" id="mode">—</span></div>
-<div id="assessment" class="empty">Run an investigation to see model output.</div>
-<div id="signals"></div><div id="advice"></div></div>
-</section>
-<section class="workspace secondary"><div class="panel"><div class="panel-heading"><div><h2>Entity connections</h2><p>Observed relationships in the training window.</p></div></div><canvas id="graph" aria-label="Customer, merchant and device relationship diagram"></canvas><div class="legend"><span><i class="customer"></i> Customer</span><span><i class="device"></i> Device</span><span><i class="merchant"></i> Merchant</span><span>Dashed = current only</span></div><p class="fine" id="graphNote"></p><details><summary>Accessible edge list</summary><div id="edgeList"></div></details></div>
-<div class="panel"><div class="panel-heading"><div><h2>Retrieved evidence</h2><p>Fictional policy snippets, ranked by FAISS similarity.</p></div></div><div id="policies"><p class="empty">No evidence retrieved yet.</p></div></div></section>
-<section class="panel trace"><div class="panel-heading"><div><h2>Execution trace</h2><p>LangGraph specialist stages and measured execution time.</p></div><strong id="totalTime">—</strong></div><div id="trace" class="trace-grid"></div></section>
-</div>
-<div class="page hidden" id="evaluate"><section class="intro"><div><div class="eyebrow">REPRODUCIBLE EXPERIMENTS</div><h1>Evaluation lab</h1><p>Chronological split, validation-selected thresholds, held-out model metrics and offline workflow tests.</p></div><span class="pill">SEED 42</span></section><div id="evalContent"></div></div>
-<footer>FinGuard AI · Independent portfolio research prototype · Not affiliated with PayPal. No real payment decisions.</footer>
-</main><script src="/app.js"></script></body></html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#152822" />
+    <title>FinGuard AI — Risk Operations</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to workspace</a>
+    <aside class="sidebar">
+      <div class="identity">
+        <div class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div>
+          <strong>FinGuard<span>.</span></strong
+          ><small>Risk operations</small>
+        </div>
+      </div>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav aria-label="Workspace">
+        <button class="nav active" data-view="investigate" aria-current="page">
+          <span class="nav-icon" aria-hidden="true">◫</span>Investigations
+        </button>
+        <button class="nav" data-view="evaluate">
+          <span class="nav-icon" aria-hidden="true">▥</span>Model performance
+        </button>
+        <a class="nav" href="/docs" target="_blank" rel="noopener"
+          ><span class="nav-icon" aria-hidden="true">⌘</span>API reference
+          <span class="external" aria-hidden="true">↗</span></a
+        >
+      </nav>
+      <div class="sidebar-footer">
+        <div class="environment">
+          <span class="status-dot"></span> Research sandbox
+        </div>
+        <p>Synthetic transactions<br />Human review required</p>
+      </div>
+    </aside>
+    <main id="main">
+      <header class="topbar">
+        <div class="breadcrumb">
+          Risk operations <span aria-hidden="true">/</span
+          ><strong id="breadcrumb">Investigations</strong>
+        </div>
+        <div class="topbar-end">
+          <span id="systemStatus" class="system-status" role="status"
+            ><i></i> Connecting</span
+          ><button
+            id="download"
+            class="button subtle"
+            disabled
+            title="Export current investigation as JSON"
+          >
+            Export case <span aria-hidden="true">↓</span>
+          </button>
+        </div>
+      </header>
+      <section class="page" id="investigate">
+        <div class="page-title">
+          <div>
+            <h1>Transaction investigations</h1>
+            <p>Review transaction risk, linked entities and policy evidence.</p>
+          </div>
+          <button class="button outline" data-view="evaluate">
+            View model performance <span aria-hidden="true">↗</span>
+          </button>
+        </div>
+        <div class="metrics-strip" aria-label="Held-out model benchmark">
+          <div class="metric">
+            <span>Holdout transactions</span><strong id="datasetSize">—</strong
+            ><small id="fraudRate">Synthetic test set</small>
+          </div>
+          <div class="metric">
+            <span>Average precision (PR-AUC)</span><strong id="prAuc">—</strong
+            ><small id="baseline">Compared to fraud prevalence</small>
+          </div>
+          <div class="metric">
+            <span>Fraud recall</span><strong id="recall">—</strong
+            ><small>Validation-selected F2 threshold</small>
+          </div>
+          <div class="metric caution">
+            <span>Alert precision</span><strong id="precision">—</strong
+            ><small id="alertVolume">False-positive trade-off</small>
+          </div>
+        </div>
+        <div class="investigation-layout">
+          <section class="panel explorer" aria-labelledby="case-title">
+            <div class="panel-head">
+              <div>
+                <h2 id="case-title">Case explorer</h2>
+                <p>Sampled holdout records</p>
+              </div>
+              <span class="count" id="caseCount">—</span>
+            </div>
+            <label class="search-box"
+              ><span aria-hidden="true">⌕</span
+              ><input
+                id="caseSearch"
+                type="search"
+                placeholder="Search transaction or account"
+                aria-label="Search cases"
+            /></label>
+            <div class="filter-group" role="group" aria-label="Filter cases">
+              <button
+                class="filter active"
+                data-filter="all"
+                aria-pressed="true"
+              >
+                All</button
+              ><button class="filter" data-filter="cross" aria-pressed="false">
+                Cross-border</button
+              ><button class="filter" data-filter="high" aria-pressed="false">
+                High value
+              </button>
+            </div>
+            <div
+              id="caseList"
+              class="case-list"
+              aria-label="Available cases"
+            ></div>
+            <div class="form-wrap">
+              <details id="caseEditor">
+                <summary>Edit or simulate transaction</summary>
+                <form id="caseForm">
+                  <div id="fields" class="form-grid"></div>
+                  <button class="button primary" type="submit" id="analyze">
+                    Run investigation <span aria-hidden="true">→</span>
+                  </button>
+                  <p id="formError" class="form-message" role="alert"></p>
+                </form>
+              </details>
+            </div>
+          </section>
+          <div class="case-workspace">
+            <section class="panel risk-panel" aria-labelledby="risk-title">
+              <div class="panel-head risk-head">
+                <div>
+                  <h2 id="risk-title">Risk assessment</h2>
+                  <p id="caseId">Select a transaction</p>
+                </div>
+                <span class="mode" id="mode">Offline mode</span>
+              </div>
+              <div id="assessment" class="risk-placeholder" aria-live="polite">
+                Loading investigation…
+              </div>
+              <div id="signals" class="signals"></div>
+              <div id="advice"></div>
+            </section>
+            <div class="evidence-layout">
+              <section class="panel graph-panel">
+                <div class="panel-head">
+                  <div>
+                    <h2>Entity network</h2>
+                    <p>Historical account connections</p>
+                  </div>
+                  <button
+                    id="resetGraph"
+                    class="button icon-button"
+                    title="Reset graph selection"
+                    aria-label="Reset graph selection"
+                  >
+                    ⟳
+                  </button>
+                </div>
+                <div class="graph-frame">
+                  <canvas
+                    id="graph"
+                    aria-label="Interactive relationship graph"
+                    tabindex="0"
+                  ></canvas>
+                </div>
+                <div class="legend">
+                  <span><i class="customer"></i>Customer</span
+                  ><span><i class="device"></i>Device</span
+                  ><span><i class="merchant"></i>Merchant</span
+                  ><span><i class="dash"></i>Current only</span>
+                </div>
+                <p class="graph-note" id="graphNote">—</p>
+                <div
+                  class="node-inspector"
+                  id="nodeInspector"
+                  aria-live="polite"
+                ></div>
+                <details class="edges">
+                  <summary>View edge list</summary>
+                  <div id="edgeList"></div>
+                </details>
+              </section>
+              <section class="panel policies-panel">
+                <div class="panel-head">
+                  <div>
+                    <h2>Policy evidence</h2>
+                    <p>TF-IDF / FAISS ranked matches</p>
+                  </div>
+                  <span class="count" id="evidenceCount">—</span>
+                </div>
+                <div id="policies" class="policies">
+                  <p class="muted">No evidence retrieved.</p>
+                </div>
+                <p class="fine">
+                  Fictional policy documents for research only.
+                </p>
+              </section>
+            </div>
+            <section class="panel trace-panel">
+              <div class="panel-head">
+                <div>
+                  <h2>Agent execution</h2>
+                  <p>Bounded LangGraph workflow</p>
+                </div>
+                <div class="elapsed">
+                  <strong id="totalTime">—</strong><small> total</small>
+                </div>
+              </div>
+              <div id="trace" class="trace-grid"></div>
+            </section>
+          </div>
+        </div>
+      </section>
+      <section class="page hidden" id="evaluate">
+        <div class="page-title">
+          <div>
+            <h1>Model performance</h1>
+            <p>
+              Recorded experiments on a chronological synthetic dataset, seed
+              42.
+            </p>
+          </div>
+          <button class="button outline" data-view="investigate">
+            Back to investigations <span aria-hidden="true">↗</span>
+          </button>
+        </div>
+        <div id="evalContent"></div>
+      </section>
+      <footer>
+        Independent AI-assisted research prototype · Synthetic data only · Not
+        affiliated with PayPal
+      </footer>
+    </main>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>

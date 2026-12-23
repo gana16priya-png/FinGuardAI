@@ -28,5 +28,7 @@ def metrics():
     live=ART/"live_llm_evaluation.json"
     record=json.loads(live.read_text()) if live.exists() else None
     if record: record={k:v for k,v in record.items() if k!="rows"}
-    return {"model":model,"workflow":json.loads(path.read_text()) if path.exists() else None,"live_llm":record}
+    capacity=ART/"review_capacity.json"
+    return {"model":model,"workflow":json.loads(path.read_text()) if path.exists() else None,"live_llm":record,
+            "review_capacity":json.loads(capacity.read_text()) if capacity.exists() else None}
 app.mount("/",StaticFiles(directory=Path(__file__).resolve().parents[1]/"web",html=True),name="frontend")

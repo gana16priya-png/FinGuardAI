@@ -5,7 +5,7 @@ This is an independent AI-assisted portfolio research prototype. Review the code
 - Read the README, interview guide and evaluation evidence. Run the project, all tests and at least one evaluation yourself.
 - Review every committed file, including the synthetic dataset generator, fictional policy corpus and benchmark JSON. Do not include real transactions, credentials, API keys, downloaded third-party model weights, generated SQLite databases or model binaries.
 - Check dependency and model terms separately. This project does not choose a license on your behalf. The publicly downloaded Qwen weights and llama.cpp runtime were used for local benchmarks and are not redistributed.
-- Create your new repository at https://github.com/new. Choose the name `FinGuardAI` and public visibility only after review. The GitHub Actions file runs offline Python checks; the remote workflow has not yet been run.
+- Create your new repository at https://github.com/new. Choose the name `FinGuardAI` and public visibility only after review. The GitHub Actions file runs offline Python checks; check the Actions tab for actual status.
 - From the extracted project root:
   ```powershell
   git init

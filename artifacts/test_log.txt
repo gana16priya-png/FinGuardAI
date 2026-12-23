@@ -12,6 +12,6 @@ test_verified_facts_do_not_expose_generated_prose (tests.test_finguard.WorkflowT
 test_workflow (tests.test_finguard.WorkflowTests.test_workflow) ... ok
 
 ----------------------------------------------------------------------
-Ran 12 tests in 0.363s
+Ran 12 tests in 1.110s
 
 OK
